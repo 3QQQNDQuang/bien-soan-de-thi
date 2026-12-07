@@ -229,6 +229,26 @@
         width: 100% !important;
       }
     }
+    /* Tăng giãn cách dòng và khoảng thở trên/dưới cho vùng đề thi & lời giải có phân số */
+#a4Preview, .a4-page, .exam-content, .question-item, .solution-box {
+  line-height: 1.85 !important;
+}
+
+/* Tạo khoảng đệm trên dưới cho các đoạn văn, ý nhỏ a), b), c) */
+#a4Preview p, #a4Preview li, .question-item p, .solution-box p {
+  margin-top: 6px !important;
+  margin-bottom: 8px !important;
+  line-height: 1.85 !important;
+}
+
+/* Tạo thêm khoảng thở dọc cho công thức KaTeX có phân số / căn thức */
+.katex {
+  line-height: 1.5 !important;
+}
+
+.katex-display {
+  margin: 10px 0 !important;
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
