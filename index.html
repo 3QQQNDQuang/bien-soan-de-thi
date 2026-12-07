@@ -247,8 +247,8 @@
 
     <div class="flex flex-wrap items-center gap-2">
       <div class="flex items-center bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs">
-        <span class="text-slate-400 mr-1.5">API Key (tùy chọn):</span>
-        <input id="apiKeyInput" type="password" placeholder="Tự động dùng khóa hệ thống"
+        <span class="text-slate-400 mr-1.5">API Key (tự lưu):</span>
+        <input id="apiKeyInput" type="password" placeholder="Nhập khóa một lần..."
           class="bg-transparent text-white placeholder-slate-500 focus:outline-none w-40 sm:w-48" />
       </div>
       <button onclick="loadSampleExam()"
@@ -476,6 +476,8 @@
   </div>
 
   <script>
+    const API_KEY_STORAGE_KEY = 'ndq_exam_compiler_gemini_api_key';
+
     // Configure PDF.js worker
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -950,7 +952,7 @@
                   Vẽ Mạch Điện / CTCT Hóa
                 </button>
                 <button onclick="removeQuestion(${sIdx}, ${qIdx})"
-                  class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold">
+                  class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold">
                   Xóa
                 </button>
               </div>
@@ -1210,10 +1212,38 @@
       box.textContent = msg;
     }
 
-    // Resolve API Key cleanly from user input or runtime environment
+    // Safe localStorage helpers for API Key persistence on the user's browser
+    function readSavedApiKey() {
+      try {
+        return (localStorage.getItem(API_KEY_STORAGE_KEY) || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function writeSavedApiKey(key) {
+      try {
+        const clean = (key || '').trim();
+        if (clean) {
+          localStorage.setItem(API_KEY_STORAGE_KEY, clean);
+        } else {
+          localStorage.removeItem(API_KEY_STORAGE_KEY);
+        }
+      } catch (e) {
+        // Ignore storage quota or privacy mode errors
+      }
+    }
+
+    // Resolve API Key cleanly from input, localStorage, or runtime environment
     function getEffectiveApiKey() {
-      const manual = document.getElementById('apiKeyInput').value.trim();
-      if (manual) return manual;
+      const inputEl = document.getElementById('apiKeyInput');
+      const manual = inputEl ? inputEl.value.trim() : '';
+      if (manual) {
+        writeSavedApiKey(manual);
+        return manual;
+      }
+      const saved = readSavedApiKey();
+      if (saved) return saved;
       if (typeof window.__GEMINI_API_KEY__ === 'string' && window.__GEMINI_API_KEY__) return window.__GEMINI_API_KEY__;
       return '';
     }
@@ -1694,8 +1724,21 @@ QUY TẮC BẮT BUỘC:
       return escapeHtml(str).replace(/"/g, '&quot;');
     }
 
-    // Initialize Preview on Load
+    // Initialize API Key persistence & Preview on Load
     window.addEventListener('DOMContentLoaded', () => {
+      const apiInput = document.getElementById('apiKeyInput');
+      const savedKey = readSavedApiKey();
+      if (apiInput && savedKey) {
+        apiInput.value = savedKey;
+      }
+      if (apiInput) {
+        apiInput.addEventListener('input', () => {
+          writeSavedApiKey(apiInput.value);
+        });
+        apiInput.addEventListener('change', () => {
+          writeSavedApiKey(apiInput.value);
+        });
+      }
       renderPreview();
     });
   </script>
