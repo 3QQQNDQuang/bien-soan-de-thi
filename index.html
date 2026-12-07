@@ -384,11 +384,24 @@
       <!-- Compile CTA Button -->
      <div style="margin-bottom: 12px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;">
   <div style="font-weight: 600; margin-bottom: 8px; color: #1e293b;">Tiêu đề đầu đề thi (tùy chỉnh)</div>
+ <div style="margin-bottom: 12px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; width: 100%; box-sizing: border-box;">
+  <div style="font-weight: 600; margin-bottom: 8px; color: #1e293b;">Tiêu đề đầu đề thi (tùy chỉnh)</div>
+
+  <input id="examHeaderOrg" type="text" placeholder="Sở/Phòng GD&ĐT hoặc Tên Trường..."
+    style="width: 100%; min-width: 0; margin-bottom: 6px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+
+  <input id="examHeaderTitle" type="text" placeholder="Kì thi (VD: KIỂM TRA HỌC KÌ I - NĂM HỌC 2026 - 2027)"
+    style="width: 100%; min-width: 0; margin-bottom: 6px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+
   <div style="display: flex; gap: 6px; margin-bottom: 6px; width: 100%; box-sizing: border-box;">
-  <input id="examHeaderSubject" type="text" placeholder="Môn: TOÁN 9"
-    style="flex: 1 1 0; min-width: 0; width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
-  <input id="examHeaderTime" type="text" placeholder="Thời gian: 90 phút"
-    style="flex: 1 1 0; min-width: 0; width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+    <input id="examHeaderSubject" type="text" placeholder="Môn: TOÁN 9"
+      style="flex: 1 1 0; min-width: 0; width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+    <input id="examHeaderTime" type="text" placeholder="Thời gian: 90 phút"
+      style="flex: 1 1 0; min-width: 0; width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
+  </div>
+
+  <input id="examHeaderCode" type="text" placeholder="Đề số / Mã đề (VD: ĐỀ SỐ 01)"
+    style="width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;" />
 </div>
 
 <button id="compileBtn" onclick="compileExam()"
