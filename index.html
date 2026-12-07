@@ -276,7 +276,37 @@
 #a4Preview hr, .answer-lines, .dot-line {
   margin: 8px 0 !important;
 }
-    
+   /* Tách thoáng phân số và căn thức trong công thức toán */
+.mjx-chtml,
+.MathJax,
+.mjx-mfrac,
+.mjx-msqrt,
+.mjx-mroot {
+  line-height: 1.45 !important;
+}
+
+.mjx-mfrac {
+  padding: 2px 3px !important;
+  vertical-align: middle !important;
+}
+
+.mjx-msqrt > .mjx-box,
+.mjx-mroot > .mjx-box {
+  padding-top: 2px !important;
+}
+
+.mjx-chtml[display="true"],
+.MathJax_Display {
+  margin: 8px 0 !important;
+  padding: 2px 0 !important;
+  line-height: 1.5 !important;
+}
+
+.a4-page p,
+.exam-content p,
+#a4Preview p {
+  line-height: 1.55;
+} 
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
