@@ -957,21 +957,7 @@ const renderedHtml = String(html || '')
   )
   // 2. Chuẩn hóa ký hiệu cung tròn
   .replace(/\\wideparen\s*\{([^}]+)\}/g, '\\overset{\\frown}{$1}')
-  .replace(/\\wideparen\s+([A-Za-z0-9]{1,4})/g, '\\overset{\\frown}{$1}')
-  // 3. Tự động đưa biểu thức phân số phức tạp từ inline ($...$) ra dòng riêng ($$...$$)
-  .replace(/(?<!\$)\$(?!\$)([^$\n]+?)(?<!\$)\$(?!\$)/g, (match, expr) => {
-    const hasFrac = /\\(?:d|t)?frac\b/.test(expr);
-    const isComplex =
-      hasFrac &&
-      (expr.length > 28 ||
-        (expr.match(/\\(?:d|t)?frac\b/g) || []).length >= 2 ||
-        /\\sqrt/.test(expr));
-
-    if (isComplex) {
-      return `$$${expr.trim()}$$`;
-    }
-    return match;
-  });
+  .replace(/\\wideparen\s+([A-Za-z0-9]{1,4})/g, '\\overset{\\frown}{$1}');
 
 a4El.innerHTML = renderedHtml;
 }
@@ -1539,21 +1525,27 @@ QUY TẮC BẮT BUỘC:
             .diagram-wrapper { text-align: center; margin: 8pt 0; }
             .student-line { border-bottom: 1px dotted #64748b; height: 20pt; }
 
-/* Giữ dòng chữ thường và dòng có căn ngang đồng đều */
-#a4Preview, .a4-page, .exam-content, .question-item, .solution-box {
-  line-height: 1.65 !important;
+/* Giãn cách dòng gọn gàng, các ý a), b), c) nằm gần nhau */
+#a4Preview, .a4-page, .exam-content, .question-item, .solution-box,
+#a4Preview p, #a4Preview li, #a4Preview div, #a4Preview span {
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
 }
 
-#a4Preview p, #a4Preview li, .question-item p, .solution-box p {
-  margin-top: 4px !important;
-  margin-bottom: 8px !important;
-  line-height: 1.65 !important;
+#a4Preview p, #a4Preview li {
+  margin-top: 2px !important;
+  margin-bottom: 4px !important;
 }
 
-/* Công thức tách dòng ($$...$$) gọn gàng, cân đối trên dưới */
-.katex-display {
-  margin: 6px 0 8px 0 !important;
-  padding: 2px 0 !important;
+/* Giữ phân số inline gọn chiều cao để không đẩy dãn dòng quá xa */
+#a4Preview .katex {
+  font-size: 1em !important;
+  line-height: 1.15 !important;
+}
+
+/* Thu gọn khoảng cách các dòng chấm trả lời (......) */
+#a4Preview hr, .answer-lines, .dot-line {
+  margin: 4px 0 !important;
 }
             
           </style>
