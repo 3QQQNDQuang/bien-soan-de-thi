@@ -249,6 +249,34 @@
 .katex-display {
   margin: 10px 0 !important;
 }
+/* Khóa đồng bộ cỡ chữ và phông cho toàn bộ vùng đề & lời giải */
+#a4Preview, .a4-page, .exam-content, .question-item, .solution-box,
+#a4Preview p, #a4Preview li, #a4Preview div, #a4Preview span {
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+
+/* Giữ tiêu đề Câu 1, Câu 2 nổi bật nhưng đồng nhất */
+#a4Preview strong, #a4Preview b, .question-title {
+  font-size: 15.5px !important;
+}
+
+/* Đồng bộ tỷ lệ cỡ chữ của KaTeX với văn bản xung quanh (tránh chỗ to chỗ nhỏ) */
+#a4Preview .katex {
+  font-size: 1.02em !important;
+  line-height: 1.45 !important;
+}
+
+#a4Preview .katex-display {
+  font-size: 1.05em !important;
+  margin: 8px 0 !important;
+}
+
+/* Giữ các dòng chấm trả lời (.......) đều và không làm lệch dòng trên/dưới */
+#a4Preview hr, .answer-lines, .dot-line {
+  margin: 8px 0 !important;
+}
+    
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
