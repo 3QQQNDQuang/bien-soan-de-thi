@@ -902,6 +902,16 @@
 const cleanHtml = String(html || '').replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (svgBlock) =>
   svgBlock.replace(/<br\s*\/?>/gi, ' ')
 );
+const cleanHtml = String(html || '')
+  // 1. Sửa lỗi <br/> lọt vào bên trong thẻ <svg>
+  .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (svgBlock) =>
+    svgBlock.replace(/<br\s*\/?>/gi, ' ')
+  )
+  // 2. Đổi \wideparen{AB} thành \overset{\frown}{AB} để KaTeX luôn hiển thị đẹp
+  .replace(/\\wideparen\s*\{([^}]+)\}/g, '\\overset{\\frown}{$1}')
+  // 3. Nếu AI quên dấu ngoặc nhọn (ví dụ \wideparen AB hoặc \wideparen AmB)
+  .replace(/\\wideparen\s+([A-Za-z0-9]{1,4})/g, '\\overset{\\frown}{$1}');
+
 a4El.innerHTML = cleanHtml;
     }
 
@@ -1276,8 +1286,10 @@ QUY TẮC BẮT BUỘC:
 1. Kí hiệu góc PHẢI dùng \\widehat{ABC} hoặc \\widehat{M} (mũ góc Việt Nam), TUYỆT ĐỐI KHÔNG dùng \\angle.
 2. Tất cả công thức Toán/Lý/Hóa đặt chuẩn trong $...$ hoặc $$...$$.
 3. Nếu đề bài có biểu đồ hoặc hình vẽ, hãy tái tạo lại hình vẽ đó bằng mã <svg> sạch, rõ nét trong trường "questionSvg".
-4. ${drawDiagrams ? 'Với các bài hình học hoặc vật lý cần hình vẽ minh họa để giải, hãy tạo mã <svg> đầy đủ điểm, ký hiệu vuông góc, bằng nhau, đường phụ nét đứt trong trường "solutionSvg".' : 'Để trống "solutionSvg" nếu không cần thiết.'}
-5. Trả về DUY NHẤT JSON hợp lệ theo cấu trúc:
+4. Trình bày công thức toán học rõ ràng, chính xác.
+5. Không dùng lệnh \\wideparen, hãy dùng \\overset{\\frown}{AB} cho ký hiệu cung tròn; dùng \\widehat{AOB} cho góc.
+6. ${drawDiagrams ? 'Với các bài hình học hoặc vật lý cần hình vẽ minh họa để giải, hãy tạo mã <svg> đầy đủ điểm, ký hiệu vuông góc, bằng nhau, đường phụ nét đứt trong trường "solutionSvg".' : 'Để trống "solutionSvg" nếu không cần thiết.'}
+7. Trả về DUY NHẤT JSON hợp lệ theo cấu trúc:
 {
   "sections": [
     {
