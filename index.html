@@ -229,18 +229,18 @@
         width: 100% !important;
       }
     }
-   /* Tăng giãn cách dòng và khoảng thở cho vùng đề thi & lời giải */
+  /* Giãn cách dòng gọn gàng, dễ đọc cho vùng đề thi & lời giải */
 #a4Preview, .a4-page, .exam-content, .question-item, .solution-box {
   font-size: 15px !important;
-  line-height: 1.75 !important;
+  line-height: 1.38 !important;
 }
 
 /* Khoảng đệm trên dưới cho các đoạn văn, ý nhỏ a), b), c) */
 #a4Preview p, #a4Preview li, .question-item p, .solution-box p {
   font-size: 15px !important;
-  margin-top: 6px !important;
-  margin-bottom: 8px !important;
-  line-height: 1.75 !important;
+  margin-top: 3px !important;
+  margin-bottom: 4px !important;
+  line-height: 1.38 !important;
 }
 
 /* Giữ tiêu đề Câu 1, Câu 2 nổi bật nhưng đồng nhất */
@@ -248,22 +248,22 @@
   font-size: 15.5px !important;
 }
 
-/* KaTeX: tách thoáng phân số, căn thức, không ép span/div bên trong công thức */
+/* KaTeX: đủ thoáng cho phân số/căn thức, không bị thưa quá */
 #a4Preview .katex {
-  font-size: 1.04em !important;
-  line-height: 1.55 !important;
+  font-size: 1.02em !important;
+  line-height: 1.25 !important;
 }
 
 #a4Preview .katex .mfrac,
 #a4Preview .katex .sqrt,
 #a4Preview .katex .vlist-t {
-  line-height: 1.5 !important;
+  line-height: 1.25 !important;
 }
 
 #a4Preview .katex-display {
-  font-size: 1.06em !important;
-  margin: 10px 0 !important;
-  padding: 2px 0 !important;
+  font-size: 1.04em !important;
+  margin: 5px 0 !important;
+  padding: 1px 0 !important;
 }
 
 /* MathJax (nếu có dùng): tách thoáng phân số và căn thức */
@@ -272,29 +272,52 @@
 #a4Preview .mjx-mfrac,
 #a4Preview .mjx-msqrt,
 #a4Preview .mjx-mroot {
-  line-height: 1.5 !important;
+  line-height: 1.25 !important;
 }
 
 #a4Preview .mjx-mfrac {
-  padding: 2px 3px !important;
+  padding: 1px 2px !important;
   vertical-align: middle !important;
 }
 
 #a4Preview .mjx-msqrt > .mjx-box,
 #a4Preview .mjx-mroot > .mjx-box {
-  padding-top: 2px !important;
+  padding-top: 1px !important;
 }
 
 #a4Preview .mjx-chtml[display="true"],
 #a4Preview .MathJax_Display {
-  margin: 10px 0 !important;
-  padding: 2px 0 !important;
-  line-height: 1.55 !important;
+  margin: 5px 0 !important;
+  padding: 1px 0 !important;
+  line-height: 1.25 !important;
 }
 
 /* Dòng chấm trả lời */
 #a4Preview hr, .answer-lines, .dot-line {
-  margin: 8px 0 !important;
+  margin: 5px 0 !important;
+}
+
+/* Thu gọn và tách rõ thanh công cụ chèn nhanh khỏi 3 nút/ô phía dưới */
+[class*="quick-insert"],
+[class*="toolbar"],
+[id*="quickInsert"],
+[id*="toolbar"] {
+  position: relative !important;
+  z-index: 1 !important;
+  margin-bottom: 12px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Giảm khoảng cách dọc giữa các hàng nút bấm trong thanh công cụ */
+[class*="quick-insert"] button,
+[class*="toolbar"] button,
+[id*="quickInsert"] button,
+[id*="toolbar"] button {
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
 }
   </style>
 </head>
@@ -1926,6 +1949,43 @@ QUY TẮC BẮT BUỘC:
 
   if (document.body) {
     observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+    (function () {
+  function fixQuickToolbarOverlap() {
+    const allEls = document.querySelectorAll('div, section, form');
+    allEls.forEach((el) => {
+      if (el.dataset.ndqToolbarFixed) return;
+      const txt = (el.textContent || '').trim();
+      const hasCheckbox = !!el.querySelector('input[type="checkbox"]');
+      const btnCount = el.querySelectorAll('button').length;
+
+      if (txt.includes('Thanh công cụ chèn nhanh') && hasCheckbox && btnCount >= 5 && el.offsetHeight < 260) {
+        el.dataset.ndqToolbarFixed = '1';
+        el.style.position = 'relative';
+        el.style.zIndex = '1';
+        el.style.marginBottom = '14px';
+
+        // Gộp các nút bấm vào gọn trên 1-2 dòng nếu đang bị cao
+        el.querySelectorAll('button').forEach((btn) => {
+          btn.style.marginBottom = '3px';
+        });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixQuickToolbarOverlap);
+  } else {
+    fixQuickToolbarOverlap();
+  }
+
+  const toolbarObserver = new MutationObserver(() => {
+    fixQuickToolbarOverlap();
+  });
+
+  if (document.body) {
+    toolbarObserver.observe(document.body, { childList: true, subtree: true });
   }
 })();
   </script>
