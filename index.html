@@ -229,31 +229,18 @@
         width: 100% !important;
       }
     }
-    /* Tăng giãn cách dòng và khoảng thở trên/dưới cho vùng đề thi & lời giải có phân số */
+   /* Tăng giãn cách dòng và khoảng thở cho vùng đề thi & lời giải */
 #a4Preview, .a4-page, .exam-content, .question-item, .solution-box {
-  line-height: 1.85 !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
 }
 
-/* Tạo khoảng đệm trên dưới cho các đoạn văn, ý nhỏ a), b), c) */
+/* Khoảng đệm trên dưới cho các đoạn văn, ý nhỏ a), b), c) */
 #a4Preview p, #a4Preview li, .question-item p, .solution-box p {
+  font-size: 15px !important;
   margin-top: 6px !important;
   margin-bottom: 8px !important;
-  line-height: 1.85 !important;
-}
-
-/* Tạo thêm khoảng thở dọc cho công thức KaTeX có phân số / căn thức */
-.katex {
-  line-height: 1.5 !important;
-}
-
-.katex-display {
-  margin: 10px 0 !important;
-}
-/* Khóa đồng bộ cỡ chữ và phông cho toàn bộ vùng đề & lời giải */
-#a4Preview, .a4-page, .exam-content, .question-item, .solution-box,
-#a4Preview p, #a4Preview li, #a4Preview div, #a4Preview span {
-  font-size: 15px !important;
-  line-height: 1.65 !important;
+  line-height: 1.75 !important;
 }
 
 /* Giữ tiêu đề Câu 1, Câu 2 nổi bật nhưng đồng nhất */
@@ -261,52 +248,54 @@
   font-size: 15.5px !important;
 }
 
-/* Đồng bộ tỷ lệ cỡ chữ của KaTeX với văn bản xung quanh (tránh chỗ to chỗ nhỏ) */
+/* KaTeX: tách thoáng phân số, căn thức, không ép span/div bên trong công thức */
 #a4Preview .katex {
-  font-size: 1.02em !important;
-  line-height: 1.45 !important;
+  font-size: 1.04em !important;
+  line-height: 1.55 !important;
+}
+
+#a4Preview .katex .mfrac,
+#a4Preview .katex .sqrt,
+#a4Preview .katex .vlist-t {
+  line-height: 1.5 !important;
 }
 
 #a4Preview .katex-display {
-  font-size: 1.05em !important;
-  margin: 8px 0 !important;
+  font-size: 1.06em !important;
+  margin: 10px 0 !important;
+  padding: 2px 0 !important;
 }
 
-/* Giữ các dòng chấm trả lời (.......) đều và không làm lệch dòng trên/dưới */
-#a4Preview hr, .answer-lines, .dot-line {
-  margin: 8px 0 !important;
-}
-   /* Tách thoáng phân số và căn thức trong công thức toán */
-.mjx-chtml,
-.MathJax,
-.mjx-mfrac,
-.mjx-msqrt,
-.mjx-mroot {
-  line-height: 1.45 !important;
+/* MathJax (nếu có dùng): tách thoáng phân số và căn thức */
+#a4Preview .mjx-chtml,
+#a4Preview .MathJax,
+#a4Preview .mjx-mfrac,
+#a4Preview .mjx-msqrt,
+#a4Preview .mjx-mroot {
+  line-height: 1.5 !important;
 }
 
-.mjx-mfrac {
+#a4Preview .mjx-mfrac {
   padding: 2px 3px !important;
   vertical-align: middle !important;
 }
 
-.mjx-msqrt > .mjx-box,
-.mjx-mroot > .mjx-box {
+#a4Preview .mjx-msqrt > .mjx-box,
+#a4Preview .mjx-mroot > .mjx-box {
   padding-top: 2px !important;
 }
 
-.mjx-chtml[display="true"],
-.MathJax_Display {
-  margin: 8px 0 !important;
+#a4Preview .mjx-chtml[display="true"],
+#a4Preview .MathJax_Display {
+  margin: 10px 0 !important;
   padding: 2px 0 !important;
-  line-height: 1.5 !important;
+  line-height: 1.55 !important;
 }
 
-.a4-page p,
-.exam-content p,
-#a4Preview p {
-  line-height: 1.55;
-} 
+/* Dòng chấm trả lời */
+#a4Preview hr, .answer-lines, .dot-line {
+  margin: 8px 0 !important;
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
