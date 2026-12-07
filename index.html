@@ -922,7 +922,7 @@
 const cleanHtml = String(html || '').replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (svgBlock) =>
   svgBlock.replace(/<br\s*\/?>/gi, ' ')
 );
-const cleanHtml = String(html || '')
+const renderedHtml = String(html || '')
   // 1. Sửa lỗi <br/> lọt vào bên trong thẻ <svg>
   .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (svgBlock) =>
     svgBlock.replace(/<br\s*\/?>/gi, ' ')
@@ -932,8 +932,8 @@ const cleanHtml = String(html || '')
   // 3. Nếu AI quên dấu ngoặc nhọn (ví dụ \wideparen AB hoặc \wideparen AmB)
   .replace(/\\wideparen\s+([A-Za-z0-9]{1,4})/g, '\\overset{\\frown}{$1}');
 
-a4El.innerHTML = cleanHtml;
-    }
+a4El.innerHTML = renderedHtml;
+}
 
     // Visual Rich Editor (WYSIWYG without raw LaTeX)
     function renderVisualEditor() {
