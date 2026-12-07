@@ -348,6 +348,21 @@
 #a4Preview .mjx-chtml .mjx-mover {
   line-height: 1 !important;
 }
+    /* Tăng nhẹ cỡ chữ cho phân số và biểu thức trong căn ở công thức cùng dòng */
+#a4Preview .katex:not(.katex-display) .mfrac .frac-line,
+#a4Preview .katex:not(.katex-display) .mfrac .vlist-t,
+#a4Preview .katex:not(.katex-display) .sqrt .vlist-t {
+  font-size: 1.08em !important;
+}
+
+#a4Preview .katex:not(.katex-display) .mfrac .scriptstyle,
+#a4Preview .katex:not(.katex-display) .mfrac .textstyle {
+  font-size: 1.06em !important;
+}
+
+#a4Preview .katex:not(.katex-display) .sqrt > .sqrt-sign {
+  font-size: 1.05em !important;
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
