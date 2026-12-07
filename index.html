@@ -382,13 +382,29 @@
       </div>
 
       <!-- Compile CTA Button -->
-      <button id="compileBtn" onclick="compileExam()"
-        class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        <span>Biên dịch & Giải chi tiết ngay</span>
-      </button>
+     <div style="margin-bottom: 12px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;">
+  <div style="font-weight: 600; margin-bottom: 8px; color: #1e293b;">Tiêu đề đầu đề thi (tùy chỉnh)</div>
+  <input id="examHeaderOrg" type="text" placeholder="Sở/Phòng GD&ĐT hoặc Tên Trường..."
+    style="width: 100%; margin-bottom: 6px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+  <input id="examHeaderTitle" type="text" placeholder="Tên kì thi (VD: KIỂM TRA HỌC KÌ I - NĂM HỌC 2026 - 2027)"
+    style="width: 100%; margin-bottom: 6px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+  <div style="display: flex; gap: 6px; margin-bottom: 6px;">
+    <input id="examHeaderSubject" type="text" placeholder="Môn: TOÁN 9"
+      style="flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+    <input id="examHeaderTime" type="text" placeholder="Thời gian: 90 phút"
+      style="flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+  </div>
+  <input id="examHeaderCode" type="text" placeholder="Đề số / Mã đề (VD: ĐỀ SỐ 01)"
+    style="width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+</div>
+
+<button id="compileBtn" onclick="compileExam()"
+      class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+      <span>Biên dịch & Giải chi tiết ngay</span>
+    </button>
 
       <!-- Status Banner -->
       <div id="statusBox" class="hidden rounded-xl p-3 text-xs border"></div>
@@ -1828,6 +1844,65 @@ QUY TẮC BẮT BUỘC:
       }
       renderPreview();
     });
+
+    (function () {
+  function escHeaderText(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getCustomExamHeaderHtml() {
+    const org = (document.getElementById('examHeaderOrg')?.value || '').trim();
+    const title = (document.getElementById('examHeaderTitle')?.value || '').trim();
+    const subject = (document.getElementById('examHeaderSubject')?.value || '').trim();
+    const time = (document.getElementById('examHeaderTime')?.value || '').trim();
+    const code = (document.getElementById('examHeaderCode')?.value || '').trim();
+
+    if (!org && !title && !subject && !time && !code) return '';
+
+    return `
+      <div class="ndq-custom-header" style="margin-bottom: 12px;">
+        <table style="width: 100%; border-collapse: collapse; border: none;">
+          <tr>
+            <td style="width: 45%; text-align: center; vertical-align: top; border: none; padding: 2px 6px;">
+              ${org ? `<div style="font-weight: bold; text-transform: uppercase;">${escHeaderText(org)}</div>` : ''}
+              ${code ? `<div style="font-weight: bold; margin-top: 6px; display: inline-block; border: 1px solid #000; padding: 2px 10px;">${escHeaderText(code)}</div>` : ''}
+            </td>
+            <td style="width: 55%; text-align: center; vertical-align: top; border: none; padding: 2px 6px;">
+              ${title ? `<div style="font-weight: bold; text-transform: uppercase;">${escHeaderText(title)}</div>` : ''}
+              ${subject ? `<div style="font-weight: bold; margin-top: 3px;">${escHeaderText(subject)}</div>` : ''}
+              ${time ? `<div style="font-style: italic; margin-top: 2px;">${escHeaderText(time)}</div>` : ''}
+            </td>
+          </tr>
+        </table>
+        <hr style="border: none; border-top: 1px solid #000; margin: 8px 0 12px 0;" />
+      </div>
+    `;
+  }
+
+  function applyCustomExamHeader() {
+    const headerHtml = getCustomExamHeaderHtml();
+    if (!headerHtml) return;
+
+    const areas = document.querySelectorAll('#a4Preview, .a4-page, .exam-content');
+    areas.forEach((box) => {
+      if (box && !box.querySelector('.ndq-custom-header')) {
+        box.insertAdjacentHTML('afterbegin', headerHtml);
+      }
+    });
+  }
+
+  const observer = new MutationObserver(() => {
+    applyCustomExamHeader();
+  });
+
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
   </script>
 </body>
 </html>
