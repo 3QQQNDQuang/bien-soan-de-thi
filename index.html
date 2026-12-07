@@ -899,7 +899,10 @@
         });
       });
 
-      a4El.innerHTML = html;
+const cleanHtml = String(html || '').replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, (svgBlock) =>
+  svgBlock.replace(/<br\s*\/?>/gi, ' ')
+);
+a4El.innerHTML = cleanHtml;
     }
 
     // Visual Rich Editor (WYSIWYG without raw LaTeX)
