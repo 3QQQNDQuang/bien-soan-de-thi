@@ -319,6 +319,35 @@
   padding-top: 4px !important;
   padding-bottom: 4px !important;
 }
+    /* Căn thẳng trục dọc dấu =, phân số và mũ cung/góc trong công thức */
+#a4Preview .katex .mrel,
+#a4Preview .katex .mbin,
+#a4Preview .katex .mfrac,
+#a4Preview .katex .mop {
+  vertical-align: baseline !important;
+  line-height: 1 !important;
+}
+
+#a4Preview .katex .mfrac .vlist-t,
+#a4Preview .katex .mfrac .vlist-r,
+#a4Preview .katex .mfrac .vlist {
+  line-height: 1 !important;
+}
+
+/* Giữ dấu mũ cung / góc (\overset / \wideparen) bám sát chữ, không bị xệ */
+#a4Preview .katex .mover .vlist-t,
+#a4Preview .katex .mover .vlist-r,
+#a4Preview .katex .mover .vlist,
+#a4Preview .katex .accent .vlist-t {
+  line-height: 1 !important;
+}
+
+/* MathJax (nếu có dùng): giữ dấu = và phân số thẳng hàng */
+#a4Preview .mjx-chtml .mjx-mo,
+#a4Preview .mjx-chtml .mjx-mfrac,
+#a4Preview .mjx-chtml .mjx-mover {
+  line-height: 1 !important;
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
