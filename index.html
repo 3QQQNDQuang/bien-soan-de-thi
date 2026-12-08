@@ -28,7 +28,7 @@
       margin: 0 auto;
       font-family: "Times New Roman", Times, serif;
       font-size: 13pt;
-      line-height: 1.24;
+      line-height: 1.28;
       color: #000000;
       box-sizing: border-box;
     }
@@ -144,7 +144,7 @@
       margin-top: 2pt;
     }
 
-      .vn-angle {
+    .vn-angle {
       position: relative;
       display: inline-block;
       vertical-align: baseline;
@@ -152,7 +152,6 @@
       padding-top: 0.34em;
       margin: 0 1px;
     }
-
     .vn-angle-hat {
       position: absolute;
       top: 0;
@@ -162,7 +161,6 @@
       overflow: visible;
       pointer-events: none;
     }
-
     .vn-angle-text {
       font-style: italic;
       line-height: 1;
@@ -174,15 +172,15 @@
       vertical-align: middle;
       text-align: center;
       font-size: 1em;
-      line-height: 1.08;
-      margin: 0 2px;
+      line-height: 1.15;
+      margin: 0 4px;
     }
     .math-frac > span:first-child {
       border-bottom: 1px solid currentColor;
-      padding: 0 2px;
+      padding: 0 2px 1px 2px;
     }
     .math-frac > span:last-child {
-      padding: 0 2px;
+      padding: 2px 2px 0 2px;
     }
 
     .rich-editable {
@@ -213,14 +211,14 @@
 
     #a4Preview, .question-item, .solution-box {
       font-size: 15px !important;
-      line-height: 1.24 !important;
+      line-height: 1.28 !important;
     }
 
     #a4Preview p, #a4Preview li, .question-item p, .solution-box p {
       font-size: 15px !important;
       margin-top: 1px !important;
       margin-bottom: 2px !important;
-      line-height: 1.24 !important;
+      line-height: 1.28 !important;
     }
 
     #a4Preview strong, #a4Preview b, .question-title {
@@ -229,12 +227,13 @@
 
     .math-display-line {
       text-align: center !important;
-      margin: 2px 0 !important;
-      line-height: 1.15 !important;
+      margin: 4px 0 !important;
+      line-height: 1.38 !important;
     }
-        #a4Preview .katex {
+
+    #a4Preview .katex {
       font-size: 1.04em !important;
-      line-height: 1.35 !important;
+      line-height: 1.38 !important;
       padding: 0 2px;
     }
 
@@ -249,13 +248,26 @@
 
     #a4Preview .katex .mfrac .vlist-t,
     #a4Preview .katex .mfrac .vlist-t2 {
-      font-size: 1.05em !important;
-      line-height: 1.25 !important;
+      font-size: 1.04em !important;
+      line-height: 1.28 !important;
     }
 
     #a4Preview .katex .mfrac .mord {
-      font-size: 1.02em !important;
+      font-size: 1.01em !important;
     }
+
+    #a4Preview .katex .sqrt {
+      padding-top: 2px !important;
+    }
+
+    #a4Preview .katex .sqrt .vlist-t,
+    #a4Preview .katex .sqrt .vlist-t2,
+    #a4Preview .katex .sqrt .mord,
+    #a4Preview .katex .sqrt > .sqrt-sign {
+      font-size: 1em !important;
+      line-height: 1.28 !important;
+    }
+
     #a4Preview .katex .vn-angle,
     #a4Preview .vn-angle {
       font-size: 0.96em;
@@ -266,82 +278,12 @@
       font-size: 0.92em;
       padding-top: 0.3em;
     }
-    #a4Preview .katex .sqrt {
-      padding-top: 2px !important;
-    }
-
-    #a4Preview .katex .sqrt .vlist-t,
-    #a4Preview .katex .sqrt .vlist-t2,
-    #a4Preview .katex .sqrt .mord,
-    #a4Preview .katex .sqrt > .sqrt-sign {
-      font-size: 1em !important;
-      line-height: 1.25 !important;
-    }
 
     #a4Preview .katex-display {
       font-size: 1.06em !important;
       margin: 5px 0 !important;
       padding: 0 !important;
-      line-height: 1.35 !important;
-    }
-
-    .math-display-line {
-      text-align: center !important;
-      margin: 4px 0 !important;
-      line-height: 1.35 !important;
-    }
-  
-
-    .math-frac {
-      display: inline-flex;
-      flex-direction: column;
-      vertical-align: middle;
-      text-align: center;
-      font-size: 1em;
-      line-height: 1.12;
-      margin: 0 4px;
-    }
-
-    #a4Preview .katex .mrel,
-    #a4Preview .katex .mbin,
-    #a4Preview .katex .mfrac,
-    #a4Preview .katex .mop {
-      vertical-align: baseline !important;
-      line-height: 1 !important;
-    }
-
-    #a4Preview .katex .mfrac .vlist-t,
-    #a4Preview .katex .mfrac .vlist-r,
-    #a4Preview .katex .mfrac .vlist,
-    #a4Preview .katex .mover .vlist-t,
-    #a4Preview .katex .mover .vlist-r,
-    #a4Preview .katex .mover .vlist,
-    #a4Preview .katex .accent .vlist-t {
-      line-height: 1 !important;
-    }
-
-    #a4Preview .katex-display {
-      font-size: 1.06em !important;
-      margin: 2px 0 !important;
-      padding: 0 !important;
-      line-height: 1.15 !important;
-    }
-    #a4Preview .katex .mfrac .vlist-t,
-    #a4Preview .katex .mfrac .vlist-t2 {
-      font-size: 1.08em !important;
-      line-height: 1.15 !important;
-    }
-
-    #a4Preview .katex .mfrac .mord {
-      font-size: 1.05em !important;
-    }
-
-    #a4Preview .katex .sqrt .vlist-t,
-    #a4Preview .katex .sqrt .vlist-t2,
-    #a4Preview .katex .sqrt .mord,
-    #a4Preview .katex .sqrt > .sqrt-sign {
-      font-size: 1em !important;
-      line-height: 1.15 !important;
+      line-height: 1.38 !important;
     }
 
     @media print {
@@ -840,7 +782,8 @@
         </div>
       `;
     }
-        function makeVnAngleHtml(vertexText) {
+
+    function makeVnAngleHtml(vertexText) {
       const clean = String(vertexText || '').replace(/[{}]/g, '').trim();
       return `<span class="vn-angle"><svg class="vn-angle-hat" viewBox="0 0 30 8" preserveAspectRatio="none"><polyline points="1,7 15,1.5 29,7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vn-angle-text">${clean}</span></span>`;
     }
@@ -1678,7 +1621,7 @@ QUY TẮC BẮT BUỘC:
           <meta charset="utf-8" />
           <style>
             @page { size: A4; margin: 1.8cm 1.8cm 1.8cm 2.0cm; }
-            body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.24; color: #000; }
+            body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.28; color: #000; }
             .section-title { font-weight: bold; text-transform: uppercase; margin-top: 8pt; margin-bottom: 4pt; }
             .question-block { margin-bottom: 7pt; }
             .solution-box { margin-top: 4pt; padding: 5pt 8pt; border-left: 2.5pt solid #1d4ed8; background: #f8fafc; }
