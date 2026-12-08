@@ -227,14 +227,14 @@
       margin: 2px 0 !important;
       line-height: 1.15 !important;
     }
-    #a4Preview .katex {
-      font-size: 1.05em !important;
-      line-height: 1.2 !important;
+        #a4Preview .katex {
+      font-size: 1.04em !important;
+      line-height: 1.35 !important;
       padding: 0 2px;
     }
 
     #a4Preview .katex .mfrac {
-      margin: 0 3.5px !important;
+      margin: 0 4px !important;
       padding: 0 1px !important;
     }
 
@@ -243,24 +243,40 @@
     }
 
     #a4Preview .katex .mfrac .vlist-t,
-    #a4Preview .katex .mfrac .vlist-t2,
-    #a4Preview .katex .sqrt .vlist-t,
-    #a4Preview .katex .sqrt .vlist-t2 {
-      font-size: 1.08em !important;
-      line-height: 1.15 !important;
+    #a4Preview .katex .mfrac .vlist-t2 {
+      font-size: 1.05em !important;
+      line-height: 1.25 !important;
     }
 
-    #a4Preview .katex .mfrac .mord,
-    #a4Preview .katex .sqrt .mord {
-      font-size: 1.05em !important;
+    #a4Preview .katex .mfrac .mord {
+      font-size: 1.02em !important;
+    }
+
+    #a4Preview .katex .sqrt {
+      padding-top: 2px !important;
+    }
+
+    #a4Preview .katex .sqrt .vlist-t,
+    #a4Preview .katex .sqrt .vlist-t2,
+    #a4Preview .katex .sqrt .mord,
+    #a4Preview .katex .sqrt > .sqrt-sign {
+      font-size: 1em !important;
+      line-height: 1.25 !important;
     }
 
     #a4Preview .katex-display {
-      font-size: 1.08em !important;
-      margin: 4px 0 !important;
+      font-size: 1.06em !important;
+      margin: 5px 0 !important;
       padding: 0 !important;
-      line-height: 1.2 !important;
+      line-height: 1.35 !important;
     }
+
+    .math-display-line {
+      text-align: center !important;
+      margin: 4px 0 !important;
+      line-height: 1.35 !important;
+    }
+  
 
     .math-frac {
       display: inline-flex;
